@@ -1,0 +1,16 @@
+SECURE PROJECT WORKSPACE REPORT
+
+1. Directory Structure Created:
+Command: mkdir -p secure_workspace/project_files && touch secure_workspace/project_files/data.txt
+Observation: I created a parent directory and a sub-directory, along with a placeholder text file for project data. 
+
+2. Umask Value:
+Command: umask
+Observation: This displayed the system's default umask value (e.g., 0022), which dictates the default permissions automatically assigned to newly created files and directories.
+
+3. File Permissions Modified:
+Command: chmod 750 secure_workspace/project_files && chmod 640 secure_workspace/project_files/data.txt
+Observation: I changed the directory permissions to 750 (Owner: read/write/execute, Group: read/execute, Others: none) and the file to 640 (Owner: read/write, Group: read, Others: none).
+
+4. Explanation of Protection:
+By removing all permissions for "Others" (the '0' in 750 and 640), I ensured that only the owner and explicitly authorized group members can view or execute files in this workspace. This secures the project data from unauthorized users on the system.

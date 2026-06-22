@@ -1,0 +1,16 @@
+FILE ACCESS AND I/O INVESTIGATION REPORT
+
+1. Open Files and File Descriptors:
+Command: lsof | head -n 15
+Observation: This listed the currently open files and active network connections. It shows how Linux treats everything (including sockets and hardware) as a file descriptor.
+
+2. Resource Limits:
+Command: ulimit -a
+Observation: This displayed the system limits for the user, including the maximum number of open file descriptors allowed, preventing a single user from exhausting system resources.
+
+3. Output and Error Redirection:
+Command: echo "This is standard output" > standard_out.log && ls /fake_dir 2> error_out.log
+Observation: I used '>' to redirect standard output (stdout/descriptor 1) into a file, and '2>' to redirect standard error (stderr/descriptor 2) into a separate error log. 
+
+4. Explanation of Linux I/O:
+Linux manages I/O by assigning file descriptors (0 for input, 1 for output, 2 for errors) to processes. Redirecting these descriptors allows administrators to cleanly separate normal application logs from error logs.

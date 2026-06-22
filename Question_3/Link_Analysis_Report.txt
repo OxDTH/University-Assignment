@@ -1,0 +1,13 @@
+FILE SYSTEM AND LINK ANALYSIS REPORT
+
+1. Creating Links and Checking Inodes:
+Command: ln original_file.txt hard_link.txt && ln -s original_file.txt sym_link.txt && ls -li
+Observation: I created one hard link and one symbolic (soft) link. The 'ls -li' command revealed that the original file and the hard link share the exact same Inode number, while the symbolic link has a unique Inode number.
+
+2. Deleting the Original File:
+Command: rm original_file.txt
+Observation: I deleted the original file to test the resilience of both link types. 
+
+3. Conclusions:
+Command: cat hard_link.txt && cat sym_link.txt
+Observation: Reading the hard link still successfully displayed the data because it points directly to the data block on the hard drive. However, trying to read the symbolic link resulted in an error because it only points to the file name, which no longer exists (a dangling link).

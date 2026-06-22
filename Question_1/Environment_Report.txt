@@ -1,0 +1,21 @@
+ENVIRONMENT VERIFICATION REPORT
+
+1. Username and Groups: 
+Command: whoami && groups
+Observation: The 'whoami' command displayed my current active username. The 'groups' command verified which security and user groups my account is associated with.
+
+2. Current Shell:
+Command: echo $SHELL
+Observation: This command outputted the path of the current command-line interpreter (usually /bin/bash), confirming the shell environment I am working in.
+
+3. Current Working Directory:
+Command: pwd
+Observation: 'pwd' printed the absolute path of my current location in the file system, verifying where my upcoming files will be saved.
+
+4. Workspace Files:
+Command: ls -la
+Observation: This listed all files and directories, including hidden ones, showing their current permissions and ownership.
+
+5. Network Connectivity:
+Command: ping -c 4 google.com
+Observation: By sending 4 packets to Google's servers, I verified that the Linux environment has active outbound internet connectivity and DNS resolution.

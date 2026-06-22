@@ -1,0 +1,22 @@
+STORAGE HEALTH ASSESSMENT REPORT
+
+1. Available Storage Devices:
+Command: lsblk
+Observation: This command listed all block devices attached to the system, showing the physical drives and their partitions, helping identify available unmounted storage.
+
+2. Mounted File Systems and Disk Usage:
+Command: df -h
+Observation: I checked the mounted filesystems in human-readable format (-h). It displayed the total size, used space, and available space on the main root partition.
+
+3. Inode Utilization:
+Command: df -i
+Observation: This showed the percentage of Inodes used. This is critical because a filesystem can run out of Inodes (due to millions of tiny files) even if there is still physical disk space left.
+
+4. Directory Size Statistics:
+Command: du -sh /* 2>/dev/null | head -n 10
+Observation: This command estimated file space usage, summarizing the size of top-level directories to identify which folders are consuming the most space.
+
+5. Recommendations for Storage Utilization:
+- Implement log rotation to prevent `/var/log` from consuming excessive space.
+- Monitor Inode usage regularly, especially on partitions hosting web or mail servers that generate many small files.
+- Set up alerts if disk usage exceeds 80% capacity on the root partition.
